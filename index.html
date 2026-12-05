@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر نالو | NALO - مقتنيات وتحف كلاسيكية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090909;
+      --bg-surface: #121212;
+      --bg-card: #161616;
+      --gold-primary: #d4af37;
+      --gold-light: #f5e298;
+      --gold-dark: #8c6d1f;
+      --gold-gradient: linear-gradient(135deg, #c59b27 0%, #ffd700 50%, #9a7318 100%);
+      --gold-glow: rgba(212, 175, 55, 0.28);
+      --text-main: #f5f0e6;
+      --text-muted: #b8b09d;
+      --border-ornament: #423617;
+      --border-accent: rgba(212, 175, 55, 0.45);
+      --font-heading: 'Amiri', serif;
+      --font-body: 'Reem Kufi', sans-serif;
+      --font-brand: 'Cinzel Decorative', 'Amiri', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 10% 40%, rgba(140, 109, 31, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* زخرفة إطار الصفحة الكلاسيكية */
+    .page-ornamental-frame {
+      position: fixed;
+      top: 10px;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      border: 1px solid var(--border-ornament);
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .page-ornamental-frame::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: 4px;
+      left: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    /* الترويسة */
+    header {
+      border-bottom: 1px solid var(--border-ornament);
+      background: rgba(10, 10, 10, 0.96);
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+    }
+
+    .top-bar {
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      background: linear-gradient(90deg, rgba(20,20,20,0) 0%, rgba(212,175,55,0.14) 50%, rgba(20,20,20,0) 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .logo-area {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-brand);
+      font-size: 2.5rem;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 4px;
+      line-height: 1;
+      text-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .header-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vintage-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border: 1px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: inset 0 0 5px rgba(212, 175, 55, 0.2);
+    }
+
+    .vintage-contact-btn:hover {
+      background: var(--gold-primary);
+      color: #050505;
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    /* القسم الرئيسي */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+      position: relative;
+    }
+
+    .ornament-motif {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px auto;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .motif-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .motif-center {
+      color: var(--gold-primary);
+      font-size: 1.4rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-desc {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+    }
+
+    /* قسم المعرض والمنتجات */
+    .catalog-section {
+      padding: 30px 0 80px;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.3rem;
+      color: var(--gold-light);
+      position: relative;
+    }
+
+    /* شبكة المنتجات */
+    #products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 35px;
+    }
+
+    /* بطاقة المنتج الزخرفية */
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ornament);
+      position: relative;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card::before,
+    .product-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--gold-primary);
+      border-style: solid;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .product-card::before {
+      top: 3px;
+      right: 3px;
+      border-width: 2px 2px 0 0;
+    }
+
+    .product-card::after {
+      bottom: 3px;
+      left: 3px;
+      border-width: 0 0 2px 2px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 16px var(--gold-glow);
+    }
+
+    .product-card:hover::before,
+    .product-card:hover::after {
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold-light);
+    }
+
+    /* حاوية الصورة بأبعاد ثابتة 4:3 في أعلى البطاقة */
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0f0f0f;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    /* الصندوق البديل عند خلو رابط الصورة */
+    .image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+      background: repeating-linear-gradient(
+        45deg,
+        #111111,
+        #111111 10px,
+        #161616 10px,
+        #161616 20px
+      );
+      border: 1px dashed var(--border-ornament);
+      gap: 10px;
+    }
+
+    .image-placeholder-icon {
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+
+    .image-placeholder-text {
+      font-size: 1rem;
+      font-family: var(--font-heading);
+      letter-spacing: 1px;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    /* تفاصيل المنتج */
+    .product-body {
+      padding: 18px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-name {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .product-price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+      color: #ffd700;
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-family: var(--font-heading);
+    }
+
+    .product-price-currency {
+      font-size: 0.9rem;
+      color: var(--gold-primary);
+    }
+
+    .product-description {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* زر الطلب */
+    .order-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #241c0b 0%, #151105 100%);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.1);
+    }
+
+    .order-btn:hover {
+      background: var(--gold-gradient);
+      color: #0b0b0b;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+      border-color: #ffd700;
+    }
+
+    .order-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      transition: transform 0.2s ease;
+    }
+
+    .order-btn:hover svg {
+      transform: scale(1.1);
+    }
+
+    /* الحالات الخاصة: تحميل، فارغ، خطأ */
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 70px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--gold-dark);
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .state-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .state-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* شريط الاقتباس التراثي */
+    .heritage-strip {
+      background: linear-gradient(180deg, transparent 0%, rgba(26,20,8,0.45) 50%, transparent 100%);
+      border-top: 1px solid var(--border-ornament);
+      border-bottom: 1px solid var(--border-ornament);
+      padding: 50px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .heritage-quote {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto 10px;
+      line-height: 1.6;
+    }
+
+    /* التذييل */
+    footer {
+      border-top: 1px solid var(--border-ornament);
+      background: #080808;
+      padding: 50px 0 35px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-brand);
+      font-size: 2.2rem;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 3px;
+    }
+
+    .footer-contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--gold-light);
+      transition: color 0.2s;
+    }
+
+    .contact-item:hover {
+      color: #ffffff;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .page-ornamental-frame {
+        display: none;
+      }
+      .brand-title {
+        font-size: 2rem;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      #products-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- إطار زخرفي خارجي كلاسيكي -->
+  <div class="page-ornamental-frame" aria-hidden="true"></div>
+
+  <!-- ترويسة المتجر -->
+  <header>
+    <div class="top-bar">
+      <span>✦ تشكيلة مختارة من التحف والمقتنيات الكلاسيكية الفاخرة ✦</span>
+    </div>
+    <div class="container nav-container">
+      <a href="#" class="logo-area" aria-label="متجر نالو">
+        <span class="brand-title">NALO</span>
+        <span class="brand-subtitle">نــــالـــو للمقتنيات</span>
+      </a>
+      <div class="header-contact">
+        <a href="https://wa.me/201288161702" class="vintage-contact-btn" target="_blank" rel="noopener noreferrer">
+          <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.905 3.16.905 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.766-5.771zm9.969 5.768c0 5.523-4.477 10-10 10-1.745 0-3.376-.462-4.793-1.267l-5.207 1.365 1.391-5.083c-.908-1.464-1.423-3.189-1.423-5.015 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
+          </svg>
+          <span>تواصل عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+      <div class="container">
+        <div class="ornament-motif" aria-hidden="true">
+          <span class="motif-line"></span>
+          <span class="motif-center">⚜</span>
+          <span class="motif-line"></span>
+        </div>
+        <h1 class="hero-title">فخامة الماضي وعبق الأصالة</h1>
+        <p class="hero-desc">مرحباً بكم في نالو، وجهتكم لكل ما هو نادر ومميز من قطع فنية ومقتنيات مصممة بأعلى معايير الإتقان الكلاسيكي.</p>
+        <div class="ornament-motif" aria-hidden="true">
+          <span class="motif-line"></span>
+          <span class="motif-center">✦</span>
+          <span class="motif-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المعروضات والمنتجات -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">المعروضات الفاخرة</h2>
+          <div class="ornament-motif" aria-hidden="true">
+            <span class="motif-line"></span>
+            <span class="motif-center">❖</span>
+            <span class="motif-line"></span>
+          </div>
+        </div>
+
+        <!-- شبكة المنتجات المستدعاة آلياً -->
+        <div id="products-grid">
+          <div id="products-loader" class="state-box">
+            <div class="spinner"></div>
+            <h3 class="state-title">جاري استحضار روائع المقتنيات...</h3>
+            <p class="state-text">يرجى الانتظار لحظات ريثما يتم تحميل المنتجات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط الاقتباس التراثي -->
+    <section class="heritage-strip">
+      <div class="container">
+        <p class="heritage-quote">"الجمال الأصيل لا يمحوه الزمن، بل يزيده بهاءً وقيمة."</p>
+        <span style="color: var(--gold-primary); font-size: 1.2rem;" aria-hidden="true">✦ ✦ ✦</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="container footer-content">
+      <span class="footer-logo">NALO</span>
+      <div class="footer-contact-details">
+        <a href="tel:01288161702" class="contact-item">
+          <span>هاتف:</span>
+          <strong dir="ltr">01288161702</strong>
+        </a>
+        <span aria-hidden="true">•</span>
+        <a href="https://wa.me/201288161702" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <span>واتساب مباشر:</span>
+          <strong dir="ltr">+20 1288161702</strong>
+        </a>
+      </div>
+      <div class="ornament-motif" style="max-width: 250px;" aria-hidden="true">
+        <span class="motif-line"></span>
+        <span class="motif-center">⚜</span>
+        <span class="motif-line"></span>
+      </div>
+      <p class="copyright">جميع الحقوق محفوظة &copy; متجر نالو (NALO)</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchProducts();
+    });
+
+    const STORE_PHONE = '201288161702';
+
+    async function fetchProducts() {
+      const grid = document.getElementById('products-grid');
+
+      try {
+        const response = await fetch('https://kiooosaaad.app.n8n.cloud/webhook/store-products');
+        
+        if (!response.ok) {
+          throw new Error('فشل جلب المنتجات: ' + response.status);
+        }
+
+        const products = await response.json();
+
+        // تفريغ الحاوية بالكامل لإزالة مؤشر التحميل بأمان
+        while (grid.firstChild) {
+          grid.removeChild(grid.firstChild);
+        }
+
+        if (!Array.isArray(products) || products.length === 0) {
+          renderEmptyState(grid);
+          return;
+        }
+
+        products.forEach(product => {
+          const card = createProductCard(product);
+          grid.appendChild(card);
+        });
+
+      } catch (error) {
+        while (grid.firstChild) {
+          grid.removeChild(grid.firstChild);
+        }
+        renderErrorState(grid);
+      }
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+
+      // 1. حاوية الصورة في أعلى البطاقة بنسبة أبعاد 4:3 ثابتة
+      const imageWrap = document.createElement('div');
+      imageWrap.className = 'product-image-wrap';
+
+      const rawUrl = (product && typeof product.image_url === 'string') ? product.image_url.trim() : '';
+
+      if (rawUrl !== '') {
+        const img = document.createElement('img');
+        img.src = rawUrl;
+        img.alt = (product && product.product_name) ? product.product_name : 'صورة المنتج';
+        img.loading = 'lazy';
+        imageWrap.appendChild(img);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'image-placeholder';
+
+        const icon = document.createElement('span');
+        icon.className = 'image-placeholder-icon';
+        icon.textContent = '🖼';
+
+        const text = document.createElement('span');
+        text.className = 'image-placeholder-text';
+        text.textContent = 'مساحة الصورة';
+
+        placeholder.appendChild(icon);
+        placeholder.appendChild(text);
+        imageWrap.appendChild(placeholder);
+      }
+
+      // 2. تفاصيل المنتج أسفل الصورة
+      const body = document.createElement('div');
+      body.className = 'product-body';
+
+      // اسم المنتج (استخدام textContent لحماية ضد ثغرات XSS)
+      const title = document.createElement('h3');
+      title.className = 'product-name';
+      title.textContent = (product && product.product_name) ? String(product.product_name) : 'قطعة كلاسيكية';
+
+      // السعر
+      const priceContainer = document.createElement('div');
+      priceContainer.className = 'product-price-tag';
+
+      const priceVal = document.createElement('span');
+      const hasPrice = product && product.price !== null && product.price !== undefined && String(product.price).trim() !== '';
+      priceVal.textContent = hasPrice ? String(product.price) : 'السعر عند الطلب';
+      priceContainer.appendChild(priceVal);
+
+      if (hasPrice) {
+        const currency = document.createElement('span');
+        currency.className = 'product-price-currency';
+        currency.textContent = 'ج.م';
+        priceContainer.appendChild(currency);
+      }
+
+      // الوصف
+      const desc = document.createElement('p');
+      desc.className = 'product-description';
+      const hasDesc = product && product.description !== null && product.description !== undefined && String(product.description).trim() !== '';
+      desc.textContent = hasDesc ? String(product.description) : 'تحفة كلاسيكية راقية بتصميم متقن وجودة استثنائية من متجر نالو.';
+
+      // زر الطلب عبر واتساب
+      const orderBtn = document.createElement('a');
+      orderBtn.className = 'order-btn';
+      orderBtn.target = '_blank';
+      orderBtn.rel = 'noopener noreferrer';
+
+      const productNameStr = (product && product.product_name) ? String(product.product_name) : 'قطعة من نالو';
+      const productPriceStr = hasPrice ? ` بسعر ${String(product.price)} ج.م` : '';
+      const orderMessage = `السلام عليكم، أود الاستفسار والطلب لـ: "${productNameStr}"${productPriceStr} من متجر نالو.`;
+      orderBtn.href = `https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(orderMessage)}`;
+
+      // أيقونة واتساب SVG
+      const iconSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      iconSvg.setAttribute('viewBox', '0 0 24 24');
+      iconSvg.setAttribute('aria-hidden', 'true');
+      const pathSvg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pathSvg.setAttribute('d', 'M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.905 3.16.905 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.766-5.771zm9.969 5.768c0 5.523-4.477 10-10 10-1.745 0-3.376-.462-4.793-1.267l-5.207 1.365 1.391-5.083c-.908-1.464-1.423-3.189-1.423-5.015 0-5.523 4.477-10 10-10s10 4.477 10 10z');
+      iconSvg.appendChild(pathSvg);
+
+      const btnText = document.createElement('span');
+      btnText.textContent = 'اطلب الآن عبر واتساب';
+
+      orderBtn.appendChild(iconSvg);
+      orderBtn.appendChild(btnText);
+
+      // تجميع عناصر البطاقة
+      body.appendChild(title);
+      body.appendChild(priceContainer);
+      body.appendChild(desc);
+      body.appendChild(orderBtn);
+
+      card.appendChild(imageWrap);
+      card.appendChild(body);
+
+      return card;
+    }
+
+    function renderEmptyState(container) {
+      const box = document.createElement('div');
+      box.className = 'state-box';
+
+      const title = document.createElement('h3');
+      title.className = 'state-title';
+      title.textContent = 'المجموعة قيد التحديث';
+
+      const text = document.createElement('p');
+      text.className = 'state-text';
+      text.textContent = 'لا توجد مقتنيات معروضة في الوقت الحالي. يُرجى مراجعتنا لاحقاً لاستكشاف الجديد من متجر نالو.';
+
+      box.appendChild(title);
+      box.appendChild(text);
+      container.appendChild(box);
+    }
+
+    function renderErrorState(container) {
+      const box = document.createElement('div');
+      box.className = 'state-box';
+
+      const title = document.createElement('h3');
+      title.className = 'state-title';
+      title.textContent = 'تعذر تحميل المقتنيات';
+
+      const text = document.createElement('p');
+      text.className = 'state-text';
+      text.textContent = 'نعتذر، حدث تعذر أثناء جلب قائمة المنتجات. يرجى إعادة تحديث الصفحة أو التواصل معنا مباشرة عبر الهاتف أو واتساب.';
+
+      const contactLink = document.createElement('a');
+      contactLink.href = `https://wa.me/${STORE_PHONE}`;
+      contactLink.target = '_blank';
+      contactLink.rel = 'noopener noreferrer';
+      contactLink.className = 'vintage-contact-btn';
+      contactLink.style.marginTop = '18px';
+      contactLink.textContent = 'تواصل معنا: 01288161702';
+
+      box.appendChild(title);
+      box.appendChild(text);
+      box.appendChild(contactLink);
+      container.appendChild(box);
+    }
+  </script>
+</body>
+</html>
